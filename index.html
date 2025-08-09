@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rent-A-Grandma</title>
+  <style>
+    /* Root colors */
+    :root {
+      --white: #fff;
+      --gray-dark: #222;
+      --gray-light: #555;
+      --gray-hover: #444;
+      --beige-light: #faf9f6; /* subtle off-white for slight warmth */
+    }
+
+    /* Reset */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--white);
+      color: var(--gray-dark);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      font-size: 16px;
+    }
+
+    a {
+      text-decoration: none;
+      color: var(--gray-light);
+      transition: color 0.3s ease;
+    }
+
+    a:hover {
+      color: var(--gray-hover);
+    }
+
+    /* Navbar */
+    nav {
+      background-color: var(--white);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: var(--gray-dark);
+    }
+
+    .nav-logo img {
+      height: 40px;
+      width: auto;
+      display: block;
+      border-radius: 6px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .nav-links a {
+      font-weight: 600;
+      color: var(--gray-dark);
+      padding: 0.3rem 0;
+      border-bottom: 2px solid transparent;
+      transition: border-color 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      border-bottom: 2px solid var(--gray-dark);
+    }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      width: 25px;
+      height: 20px;
+      justify-content: space-between;
+    }
+
+    .hamburger span {
+      display: block;
+      height: 3px;
+      background-color: var(--gray-dark);
+      border-radius: 2px;
+      transition: 0.3s ease;
+    }
+
+    /* Mobile menu */
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      background-color: var(--beige-light);
+      padding: 1rem 1.5rem;
+    }
+
+    .mobile-menu a {
+      padding: 0.5rem 0;
+      font-weight: 600;
+      color: var(--gray-dark);
+      border-bottom: 1px solid #ddd;
+      transition: color 0.3s ease;
+    }
+
+    .mobile-menu a:last-child {
+      border-bottom: none;
+    }
+
+    .mobile-menu a:hover {
+      color: var(--gray-hover);
+    }
+
+    /* Section base styling */
+    section {
+      padding: 1.5rem 1rem;
+      margin: 0.8rem 0;
+      max-width: 1200px;
+      margin-left: auto;
+      margin-right: auto;
+      background-color: var(--white);
+    }
+
+    /* Hero Section */
+#hero {
+  height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+  background-color: white;
+  padding: 0 1rem; /* keep some side padding */
+  box-sizing: border-box;
+}
+
+.hero-text {
+  flex: 1 1 450px;
+  max-width: 600px;
+  min-width: 280px;
+}
+
+.hero-text h1 {
+  font-size: 3rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+  color: var(--gray-dark);
+  line-height: 1.1;
+}
+
+.hero-text p {
+  font-size: 1.25rem;
+  margin-bottom: 0;
+  color: var(--gray-light);
+  line-height: 1.4;
+}
+
+.hero-image {
+  flex: 1 1 400px;
+  max-width: 450px;
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+  min-width: 280px;
+}
+
+.hero-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  border-radius: 1rem;
+}
+
+    /* Call to Action Section */
+    #call-to-action {
+      text-align: center;
+      padding: 2rem 1rem;
+      background-color: var(--beige-light);
+    }
+
+    #call-to-action h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+      color: var(--gray-dark);
+    }
+
+    #call-to-action p {
+      font-size: 1.1rem;
+      margin-bottom: 1.5rem;
+      color: var(--gray-light);
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.4;
+    }
+
+    #call-to-action .btn-group {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    #call-to-action a {
+      background-color: var(--gray-dark);
+      color: white;
+      padding: 0.8rem 2.5rem;
+      border-radius: 0.5rem;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: background-color 0.3s ease;
+      display: inline-block;
+      min-width: 130px;
+      text-align: center;
+    }
+
+    #call-to-action a:hover {
+      background-color: #555;
+    }
+
+    /* Our Story */
+    #our-story {
+      text-align: center;
+      padding: 2rem 1rem;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    #our-story h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+      color: var(--gray-dark);
+    }
+
+    #our-story p {
+      font-size: 1.1rem;
+      line-height: 1.5;
+      color: var(--gray-light);
+    }
+
+    /* Why We’re Different */
+    #why-different {
+      text-align: center;
+      padding: 2rem 1rem;
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    #why-different h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      color: var(--gray-dark);
+    }
+
+    #why-different .cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      justify-content: center;
+      text-align: left;
+    }
+
+    #why-different .card {
+      flex: 1 1 280px;
+      background-color: var(--beige-light);
+      border-radius: 1rem;
+      padding: 1.25rem;
+      box-sizing: border-box;
+      color: var(--gray-dark);
+      box-shadow: 0 1px 6px rgba(0,0,0,0.07);
+    }
+
+    #why-different .card h3 {
+      font-weight: 600;
+      margin-bottom: 0.6rem;
+    }
+
+    #why-different .card p {
+      line-height: 1.4;
+      font-size: 1rem;
+    }
+
+    /* For Parents Section */
+    #for-parents {
+      text-align: center;
+      padding: 2rem 1rem;
+      max-width: 1000px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    #for-parents h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: var(--gray-dark);
+    }
+
+    #for-parents p {
+      font-size: 1rem;
+      color: var(--gray-light);
+      max-width: 700px;
+      margin: 0 auto 1rem;
+      line-height: 1.4;
+    }
+
+    #book-now-btn {
+      background-color: var(--gray-dark);
+      color: white;
+      padding: 0.6rem 1.8rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: background-color 0.3s ease;
+      margin-top: 0.8rem;
+    }
+
+    #book-now-btn:hover {
+      background-color: var(--gray-hover);
+    }
+
+    /* Booking Modal */
+    #booking-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+      padding: 1rem;
+    }
+
+    #booking-modal > div {
+      background: var(--white);
+      border-radius: 12px;
+      max-width: 500px;
+      width: 100%;
+      padding: 1.5rem 2rem;
+      position: relative;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      overflow-y: auto;
+      max-height: 90vh;
+    }
+
+    #close-modal {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--gray-dark);
+    }
+
+    #booking-form label {
+      display: block;
+      margin-bottom: 0.4rem;
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--gray-dark);
+    }
+
+    #booking-form input,
+    #booking-form select,
+    #booking-form textarea {
+      width: 100%;
+      padding: 0.5rem;
+      margin-bottom: 0.9rem;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+      font-family: inherit;
+      resize: vertical;
+      color: var(--gray-dark);
+    }
+
+    #booking-form button[type="submit"] {
+      background-color: var(--gray-dark);
+      color: white;
+      padding: 0.75rem 1.5rem;
+      font-weight: 700;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      width: 100%;
+      transition: background-color 0.3s ease;
+      font-size: 1.125rem;
+    }
+
+    #booking-form button[type="submit"]:hover {
+      background-color: var(--gray-hover);
+    }
+
+    /* For Grandmas Section */
+    #for-grandmas {
+      text-align: center;
+      padding: 2rem 1rem;
+      max-width: 1200px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    #for-grandmas h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: var(--gray-dark);
+    }
+
+    #for-grandmas p {
+      font-size: 1.1rem;
+      color: var(--gray-dark);
+      margin-bottom: 2rem;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.4;
+    }
+
+    #for-grandmas .cards {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.5rem;
+    }
+
+    #for-grandmas .card {
+      background-color: var(--white);
+      border-radius: 1rem;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+      padding: 1.5rem 1.8rem;
+      flex: 1 1 280px;
+      max-width: 320px;
+      box-sizing: border-box;
+      color: var(--gray-dark);
+    }
+
+    #for-grandmas .card h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+    }
+
+    #for-grandmas .card p {
+      line-height: 1.4;
+      font-size: 1rem;
+    }
+
+    #be-grandma-btn {
+      margin-top: 2rem;
+      background-color: var(--gray-dark);
+      color: white;
+      padding: 0.8rem 2rem;
+      font-weight: 700;
+      font-size: 1.125rem;
+      border-radius: 0.6rem;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    #be-grandma-btn:hover {
+      background-color: #555;
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--beige-light);
+      padding: 1.5rem 1rem;
+      text-align: center;
+      color: var(--gray-dark);
+      font-size: 0.9rem;
+    }
+
+    footer p {
+      margin-bottom: 0.8rem;
+      font-weight: 600;
+    }
+
+    #subscribe-form {
+      max-width: 400px;
+      margin: 0 auto;
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    #subscribe-form input {
+      flex: 1 1 60%;
+      min-width: 200px;
+      padding: 0.5rem 1rem;
+      border-radius: 0.5rem;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+      font-family: inherit;
+      color: var(--gray-dark);
+    }
+
+    #subscribe-form button {
+      flex: 1 1 35%;
+      min-width: 120px;
+      background-color: var(--gray-dark);
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      font-size: 1rem;
+    }
+
+    #subscribe-form button:hover {
+      background-color: #555;
+    }
+
+    /* Responsive styles */
+ @media (max-width: 900px) {
+  #hero {
+    flex-direction: column;
+    text-align: center;
+    gap: 0;
+    padding: 1rem;
+    height: auto;
+  }
+
+  /* Move image on top */
+  .hero-image {
+    order: -1; /* puts image before text */
+    margin-bottom: 0.25rem; /* very small gap between image and text */
+    max-width: 100%;
+  }
+
+  .hero-text {
+    margin-top: 0;
+  }
+
+  .hero-text h1 {
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-text p {
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+
+  .hero-image img {
+    display: block;
+    margin: 0 auto;
+  }
+}
+
+
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .mobile-menu.show {
+        display: flex;
+      }
+
+      #why-different .cards,
+      #for-grandmas .cards {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      #why-different .card,
+      #for-grandmas .card {
+        flex: 1 1 100% !important;
+        max-width: 100%;
+      }
+    }
+
+    @media (max-width: 600px) {
+      #for-parents h2 {
+        font-size: 1.75rem;
+      }
+
+      #for-parents p {
+        font-size: 0.95rem;
+        padding: 0 0.5rem;
+      }
+
+      #booking-modal > div {
+        padding: 1rem 1.2rem;
+        max-width: 95%;
+      }
+
+      #booking-form input,
+      #booking-form select,
+      #booking-form textarea,
+      #booking-form button {
+        font-size: 1rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      #call-to-action .btn-group {
+        flex-direction: column;
+        gap: 0.8rem;
+      }
+
+      #subscribe-form {
+        flex-direction: column;
+      }
+
+      #subscribe-form input,
+      #subscribe-form button {
+        flex: 1 1 100% !important;
+        min-width: auto !important;
+      }
+
+      section {
+        padding: 1rem 1rem;
+        margin: 0.6rem 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-container">
+      <div class="nav-logo" aria-label="Chao Ya" role="img">
+        <img src="./logo.jpeg" alt="Chao Ya Logo" />
+        <span>Chao Ya</span>
+      </div>
+
+      <div class="nav-links">
+        <a href="#our-story">Our Story</a>
+        <a href="#for-parents">For Parents</a>
+        <a href="#for-grandmas">For Grandmas</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <div
+        class="hamburger"
+        id="hamburger"
+        aria-label="Toggle menu"
+        tabindex="0"
+        role="button"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="#our-story" onclick="toggleMenu()">Our Story</a>
+      <a href="#for-parents" onclick="toggleMenu()">For Parents</a>
+      <a href="#for-grandmas" onclick="toggleMenu()">For Grandmas</a>
+      <a href="#contact" onclick="toggleMenu()">Contact</a>
+    </div>
+  </nav>
+
+ <section class="hero" id="hero">
+  <div class="hero-text">
+    <h1>Borrow Her Hands. Feel Her Heart.</h1>
+    <p>Chao Ya connects warm-hearted grandmothers with families seeking love, mentorship, and emotional care—not just babysitting.</p>
+  </div>
+  <div class="hero-image">
+    <img src="./18888 (1).jpg" alt="Grandma and child" />
+  </div>
+</section>
+
+  <section id="call-to-action">
+    <div>
+      <h2>Start Your Journey with Chao Ya</h2>
+      <p>
+        Whether you're a parent looking for nurturing help, or a grandma ready to make a
+        difference—join us today.
+      </p>
+      <div class="btn-group">
+        <a href="#for-parents">I’m a Parent</a>
+        <a href="#for-grandmas">I’m a Grandma</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="our-story">
+    <h2>Our Story</h2>
+    <p>
+      Parenting today is harder than ever. With rising work pressures, smaller families,
+      and digital distractions, many parents struggle to raise emotionally strong children.
+      Meanwhile, millions of grandmothers feel lonely and want to contribute their wisdom and love.
+      <strong>Chao Ya</strong> bridges this gap — bringing purpose to grandmothers and
+      support to families. This isn’t babysitting. It’s emotional architecture that nurtures generations.
+    </p>
+  </section>
+
+  <section id="why-different">
+    <h2>Why Chao Ya is Different</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Emotional Mentorship, Not Just Babysitting</h3>
+        <p>
+          Our grandmas build real bonds with children, nurturing empathy, patience,
+          and life skills — something regular babysitters don’t provide.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Cultural & Generational Wisdom</h3>
+        <p>
+          We bring back traditional stories, values, and old-school learning that
+          connect children to their roots and family heritage.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Verified, Trained, & Background-Checked</h3>
+        <p>
+          Every grandma undergoes training and background checks to ensure safety
+          and quality care you can trust.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Parent Partnership Program</h3>
+        <p>
+          Parents receive regular updates and coaching tips from grandmas,
+          building a true partnership for your child’s emotional growth.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="for-parents">
+    <h2>For Parents</h2>
+    <p>
+      Browse verified grandmas by personality, language, hourly rate, and specialties.<br />
+      Get the support your child truly needs — nurturing care beyond babysitting.
+    </p>
+    <p>
+      Search by warmth, discipline style, hobbies, or even favorite meals.<br />
+      Transparent pricing per grandma—based on skillset, training level, and availability.<br />
+      Use your dashboard to book sessions, ask questions, or request availability.
+    </p>
+    <button id="book-now-btn">Book Now</button>
+
+    <!-- Booking Modal -->
+    <div
+      id="booking-modal"
+      aria-hidden="true"
+      role="dialog"
+      aria-labelledby="booking-title"
+    >
+      <div>
+        <button id="close-modal" aria-label="Close form">&times;</button>
+        <h2 id="booking-title">Book Your Grandma</h2>
+        <form id="booking-form">
+          <label for="child-age">Child’s Age</label>
+          <input
+            type="number"
+            id="child-age"
+            name="childAge"
+            min="0"
+            max="18"
+            required
+          />
+
+          <label for="service-start">Service Start Date</label>
+          <input type="date" id="service-start" name="serviceStart" required />
+
+          <label for="parent-name">Your Name</label>
+          <input type="text" id="parent-name" name="parentName" required />
+
+          <label for="personality-preference">Preferred Grandma Personality</label>
+          <select id="personality-preference" name="personality" required>
+            <option value="">Select one</option>
+            <option value="warm">Warm & Caring</option>
+            <option value="strict">Strict & Disciplined</option>
+            <option value="playful">Playful & Fun</option>
+            <option value="wise">Wise & Patient</option>
+          </select>
+
+          <label for="special-needs">Any Special Requirements?</label>
+          <textarea
+            id="special-needs"
+            name="specialNeeds"
+            rows="3"
+            placeholder="E.g., language preference, allergies, etc."
+          ></textarea>
+
+          <button type="submit">Submit</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="for-grandmas">
+    <h2>For Grandmas</h2>
+    <p>
+      Join a community where your time, love, and wisdom are valued. Apply, train,
+      and become a certified Chao Ya mentor.
+    </p>
+    <div class="cards">
+      <div class="card">
+        <h3>Signup & Apply</h3>
+        <p>Tell us about your experience, preferences, and availability.</p>
+      </div>
+      <div class="card">
+        <h3>Training & Test</h3>
+        <p>
+          Complete our emotional care training and pass a short test on values,
+          safety, and trust.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Background Check</h3>
+        <p>
+          We verify every grandma to ensure safety for both sides before making you
+          visible on the platform.
+        </p>
+      </div>
+    </div>
+    <button id="be-grandma-btn">Be a Grandma Now</button>
+  </section>
+
+  <footer>
+    <p>Stay updated with Chao Ya</p>
+    <form
+      id="subscribe-form"
+      onsubmit="event.preventDefault(); alert('Thank you for subscribing!');"
+    >
+      <input
+        type="email"
+        placeholder="Enter your email"
+        required
+        aria-label="Email address"
+      />
+      <button type="submit">Subscribe</button>
+    </form>
+    <p>&copy; 2025 Chao Ya. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Hamburger menu toggle
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    hamburger.addEventListener('click', toggleMenu);
+    hamburger.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleMenu();
+      }
+    });
+
+    function toggleMenu() {
+      mobileMenu.classList.toggle('show');
+    }
+
+    // Scroll to Our Story section
+    function scrollToStory() {
+      const storySection = document.getElementById('our-story');
+      if (storySection) {
+        storySection.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    // Booking modal handlers
+    const bookBtn = document.getElementById('book-now-btn');
+    const modal = document.getElementById('booking-modal');
+    const closeModalBtn = document.getElementById('close-modal');
+    const bookingForm = document.getElementById('booking-form');
+
+    bookBtn.addEventListener('click', () => {
+      modal.style.display = 'flex';
+      modal.setAttribute('aria-hidden', 'false');
+    });
+
+    closeModalBtn.addEventListener('click', () => {
+      modal.style.display = 'none';
+      modal.setAttribute('aria-hidden', 'true');
+    });
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        modal.style.display = 'none';
+        modal.setAttribute('aria-hidden', 'true');
+      }
+    });
+
+    bookingForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('Thank you for your booking request! We will contact you soon.');
+      bookingForm.reset();
+      modal.style.display = 'none';
+      modal.setAttribute('aria-hidden', 'true');
+    });
+  </script>
+</body>
+</html>
